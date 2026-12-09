@@ -15,5 +15,15 @@ resource "azurerm_automation_powershell72_module" "automation_powershell72_modul
     }
     uri = each.value.module_link.uri
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
